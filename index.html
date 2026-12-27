@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study With Me</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#132b2e">
+<meta name="claude:search" content="Study With Me: a shared study room for two people with a synced focus and break timer, presence status and a task list. Arabic and English, calm teal design.">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&family=Cairo:wght@300;600&family=Marhey:wght@300;600&family=Tajawal:wght@300;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e7edeb;--card:#f9fbfa;--ink:#1d3638;--soft:#587072;--line:#cbd8d5;--acc:#2f7269;--on:#fff;--brk:#a96a2c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#132224;--card:#1b2e30;--ink:#e3eeeb;--soft:#9db4b1;--line:#31494b;--acc:#7cc3b6;--on:#10201f;--brk:#e0a66b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#132224;--card:#1b2e30;--ink:#e3eeeb;--soft:#9db4b1;--line:#31494b;--acc:#7cc3b6;--on:#10201f;--brk:#e0a66b;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.7 "Readex Pro",Tahoma,sans-serif}
+main{max-width:880px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1,h2{font-weight:600;margin:0 0 8px}
+h1{font-size:1.4rem}h2{font-size:1.05rem}
+#people{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#people li{flex-direction:column;text-align:center;border:1px solid var(--line);border-radius:999px 999px 14px 14px;padding:16px 8px;gap:4px}
+#people li::before{content:"";width:38px;height:38px;border-radius:50%;background:var(--line);transition:background .6s,box-shadow .6s}
+#people li.on::before{background:#ffd27a;box-shadow:0 0 26px 8px #ffd27a88}
+#people li.rest::before{background:var(--brk)}
+.lamps{display:flex;justify-content:center;gap:56px;padding:22px 0 26px}
+.lamps i{width:64px;height:64px;border-radius:50%;background:#ffd27a;box-shadow:0 0 44px 16px #ffd27a66}
+.lamps i+i{background:var(--acc);box-shadow:0 0 44px 16px color-mix(in srgb,var(--acc) 40%,transparent)}
+.hero{text-align:center;font-size:clamp(1.5rem,5vw,2.2rem)}
+.feats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 20px}
+.feats li{border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:.9rem}
+#log{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.m{align-self:flex-start;max-width:85%;background:var(--bg);border-radius:14px;padding:8px 12px;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;border:1px solid var(--acc)}
+.m small{display:block;color:var(--soft)}.m img{max-width:100%;border-radius:10px;display:block}.m audio{max-width:100%}
+.m button{padding:0 8px;font-size:.8rem}
+body{background:color-mix(in srgb,var(--acc) 10%,var(--bg));font-family:var(--font,"Readex Pro"),Tahoma,sans-serif}
+.tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+input:not([type=checkbox]):focus,select:focus{outline:3px solid transparent;border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,#ff5fa2,#ffb703,#2ec4b6,#7b61ff,#ff5fa2) border-box;background-size:auto,300% 100%;border-width:2px;box-shadow:0 0 18px #ff5fa255;animation:flow 2.5s linear infinite}
+@keyframes flow{to{background-position:0 0,300% 0}}
+button:active{transform:scale(.93)}
+.spark{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:20}
+@media(prefers-reduced-motion:reduce){input:focus,select:focus{animation:none!important}}
+#color{width:52px;height:44px;padding:4px;cursor:pointer}
+h1{cursor:pointer}
+#time{color:color-mix(in srgb,var(--acc) 70%,var(--ink))}
+header{gap:8px}header h1{margin:0}
+.pop{position:fixed;top:calc(68px + env(safe-area-inset-top,0px));width:min(320px,calc(100% - 24px));max-height:75%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;z-index:15;box-shadow:0 12px 30px #0004}
+#setP{left:12px;display:flex;flex-direction:column;gap:10px}
+#setP label{display:flex;justify-content:space-between;align-items:center}
+#noteP,#roomP{right:12px}
+#note{width:100%;resize:vertical;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+input[type=color]{width:52px;height:44px;padding:4px;cursor:pointer}
+#toast{position:fixed;inset:auto 16px calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px;border-radius:14px;text-align:center}
+#codeBig{font-size:1.8rem;font-weight:600;letter-spacing:.15em;direction:ltr;display:inline-block}
+.focus>:not(#timer){display:none}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card);min-width:0}
+button{cursor:pointer}
+button.p{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.row input{flex:1}
+input[type=number]{flex:none;width:76px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.center{text-align:center}.center .row{justify-content:center}
+#time{font-size:clamp(4rem,18vw,7rem);font-weight:600;color:var(--acc);direction:ltr;line-height:1.3;font-variant-numeric:tabular-nums}
+.brk #time{color:var(--brk)}
+progress{width:100%;height:6px;accent-color:var(--acc)}
+ul{list-style:none;padding:0;margin:8px 0 0}
+li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+li span{flex:1;overflow-wrap:anywhere}
+li.done span{text-decoration:line-through;color:var(--soft)}
+li small{color:var(--soft)}
+#msg{color:var(--brk);min-height:1.7em}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header dir="ltr"><button id="gear" aria-label="settings" aria-expanded="false">⚙️</button><h1 id="logo" role="button" tabindex="0">Study With Me</h1><div><button id="plus" aria-label="rooms" aria-expanded="false">➕</button> <button id="noteB" aria-label="notes" aria-expanded="false">📝</button></div></header>
+<div id="roomP" class="pop" hidden><h2 data-t="myR"></h2><div class="row"><input id="newR" maxlength="40" data-p="rname"><button class="p" id="newB" data-t="create"></button></div><div id="mine" class="row"></div></div>
+<div id="setP" class="pop" hidden><button id="lang">English</button>
+<label><span data-t="cText"></span><input type="color" id="ink" value="#1d3638"></label>
+<label><span data-t="cBg"></span><input type="color" id="bgc" value="#e7edeb"></label>
+<label><span data-t="cBtn"></span><input type="color" id="color" value="#2f7269"></label>
+<select id="font" aria-label="font"><option value="Readex Pro">Readex</option><option value="Cairo">Cairo</option><option value="Tajawal">Tajawal</option><option value="Marhey">Marhey ✨</option></select>
+<button id="dark" data-t="dark"></button><button id="resetC" data-t="resetC"></button></div>
+<div id="noteP" class="pop" hidden><h2 data-t="notes"></h2><textarea id="note" rows="10" data-p="notesP"></textarea></div>
+<div id="msg" role="status"></div>
+<section id="home" class="card">
+<div class="lamps" aria-hidden="true"><i></i><i></i></div>
+<h2 data-t="homeH" class="hero"></h2>
+<p data-t="intro" class="center"></p>
+<ul class="feats"><li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li></ul>
+<input id="name" maxlength="20" data-p="you" style="width:100%">
+<div class="row" id="createRow"><input id="rname" maxlength="40" data-p="rname"><button class="p" id="create" data-t="create"></button></div>
+<p data-t="myR"></p><div id="myHome" class="row"></div>
+<div id="open"></div>
+<div class="row"><input id="code" maxlength="80" data-p="code"><button id="join" data-t="join"></button></div>
+</section>
+<section id="gone" class="card center" hidden><h2 id="goneT"></h2><p data-t="goneP"></p><button class="p" id="back" data-t="back"></button></section>
+<div id="room" hidden>
+<div class="card">
+<h2 id="title"></h2>
+<bdi id="codeBig"></bdi>
+<div class="row"><button class="p" id="shareB" data-t="shareB"></button><button id="copyL" data-t="copyL"></button><button id="copyC" data-t="copyC"></button><button id="end" data-t="end"></button><button id="leave" data-t="leave"></button></div>
+<input id="share" readonly hidden style="width:100%;direction:ltr;margin-top:8px">
+</div>
+<div class="card center" id="timer">
+<h2 id="phase"></h2><div id="time">25:00</div><progress id="bar" max="1" value="0"></progress>
+<div class="row"><button class="p" id="play"></button><button id="skip" data-t="skip"></button><button id="reset" data-t="reset"></button><button id="focus" data-t="focus" aria-pressed="false"></button></div>
+<div id="stats"></div>
+<div class="row"><button data-set="15,3">15 / 3</button><button data-set="25,5">25 / 5</button><button data-set="50,10">50 / 10</button><button id="ready" data-t="ready" aria-pressed="false"></button></div>
+<div class="row"><label><span data-t="study"></span> <input type="number" id="s" min="1" max="180"></label><label><span data-t="brk"></span> <input type="number" id="b" min="1" max="60"></label></div>
+</div>
+<div class="card"><h2 data-t="chat"></h2><div id="log" aria-live="polite"></div>
+<div class="row"><input id="text" maxlength="500" data-p="msgP"><button class="p" id="send" data-t="send"></button></div>
+<div class="row"><button id="pic" data-t="pic"></button><button id="rec" data-t="rec"></button><input type="file" id="file" accept="image/*" hidden></div></div>
+<div class="grid">
+<div class="card"><h2 data-t="who"></h2><ul id="people"></ul>
+<div class="row"><button data-cheer="c1" data-t="c1"></button><button data-cheer="c2" data-t="c2"></button><button data-cheer="c3" data-t="c3"></button></div></div>
+<div class="card"><h2 data-t="goalH"></h2><input id="goal" maxlength="120" data-p="goal" style="width:100%">
+<div class="row"><input id="task" maxlength="100" data-p="task"><button id="add" data-t="add"></button></div><ul id="tasks"></ul></div>
+<div class="card"><h2 data-t="setH"></h2>
+<div class="row"><label data-t="rule" for="rule"></label><select id="rule"><option value="break" data-t="rBreak"></option><option value="never" data-t="rNever"></option><option value="any" data-t="rAny"></option></select></div>
+<div class="row"><label data-t="sound" for="snd"></label><select id="snd"><option value="" data-t="off"></option><option value="rain" data-t="rain"></option><option value="lib" data-t="lib"></option><option value="calm" data-t="calm"></option></select><button id="mute" data-t="mute" aria-pressed="false"></button></div>
+</div>
+</div>
+</div>
+<div id="toast" role="status" hidden></div>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+const BASE=location.href.split("#")[0];
+const L={ar:{homeH:"ذاكروا سوا في روم خاصة",you:"اسمك الظاهر",rname:"اسم الروم",create:"إنشاء روم",code:"كود أو لينك الدعوة",join:"دخول الروم",copyL:"نسخ لينك الدعوة",copyC:"نسخ الكود",end:"إنهاء الجلسة",sure:"اضغط تاني للإنهاء",leave:"خروج",start:"بدء",pause:"إيقاف",skip:"المرحلة التالية",reset:"إعادة",study:"مذاكرة",brk:"راحة",who:"مين في الروم",goalH:"هدف الجلسة والمهام",goal:"هدفنا النهارده…",task:"مهمة جديدة",add:"إضافة",sS:"بيذاكر",sB:"في استراحة",sO:"غير متصل",wait:"مستني الشخص التاني…",me:"(أنت)",load:"جاري التحميل…",need:"اكتب اسمك الأول",needR:"اكتب اسم للروم",bad:"الدعوة دي غير صالحة",over:"الروم دي انتهت",goneP:"ولا يهمك، تقدروا تعملوا روم جديدة.",back:"الرجوع للرئيسية",full:"الروم فيها شخصين بالفعل",err:"حصلت مشكلة. اتأكد من النت ومن إن عندك صلاحية الكتابة في الصفحة.",local:"المزامنة غير متاحة هنا: التجربة على جهازك بس.",copied:"تم النسخ",manual:"انسخ النص من الخانة",del:"حذف"},
+en:{homeH:"Study together in a private room",you:"Your display name",rname:"Room name",create:"Create room",code:"Invite code or link",join:"Join room",copyL:"Copy invite link",copyC:"Copy code",end:"End session",sure:"Press again to end",leave:"Leave",start:"Start",pause:"Pause",skip:"Next phase",reset:"Reset",study:"Study",brk:"Break",who:"In this room",goalH:"Session goal and tasks",goal:"Our goal today…",task:"New task",add:"Add",sS:"Studying",sB:"On break",sO:"Offline",wait:"Waiting for your partner…",me:"(you)",load:"Loading…",need:"Enter your name first",needR:"Enter a room name",bad:"This invite isn’t valid",over:"This room has ended",goneP:"You can start a new room any time.",back:"Back to start",full:"This room already has two people",err:"Something went wrong. Check your connection and that you have write access to this page.",local:"Sync isn’t available here: this is a solo preview.",copied:"Copied",manual:"Copy the text from the box",del:"Delete"}};
+Object.assign(L.ar,{goal:"ناوي تخلص إيه؟",goalH:"هدفك ومهامكم",sL:"خرج من الروم",c1:"يلا نكمل!",c2:"برافو، خلصت جلسة",c3:"ناخد استراحة؟",setH:"شكل الروم وقواعدها",rule:"الكلام",rBreak:"في الاستراحة بس",rNever:"ممنوع",rAny:"مسموح",sound:"صوت الخلفية",off:"من غير صوت",rain:"مطر",lib:"هدوء مكتبة",calm:"ضوضاء هادئة",mute:"كتم",dark:"فاتح / داكن",teal:"أخضر هادئ",blue:"أزرق",plum:"بنفسجي",focus:"وضع التركيز",shareB:"مشاركة الدعوة",toB:"برافو! وقت استراحة، قوم اتمشى واشرب مية.",toS:"الاستراحة خلصت، يلا نكمل.",done:"جلسات مكتملة",min:"دقائق مذاكرة"});
+Object.assign(L.en,{goal:"What will you finish?",goalH:"Your goal and shared tasks",sL:"Left the room",c1:"Let’s keep going!",c2:"Bravo, session done",c3:"Break?",setH:"Room look and rules",rule:"Talking",rBreak:"Breaks only",rNever:"Not allowed",rAny:"Allowed",sound:"Background sound",off:"No sound",rain:"Rain",lib:"Library hush",calm:"Soft noise",mute:"Mute",dark:"Light / dark",teal:"Calm green",blue:"Blue",plum:"Plum",focus:"Focus mode",shareB:"Share invite",toB:"Well done! Take a break, stretch and drink water.",toS:"Break is over, back to it.",done:"Sessions done",min:"Study minutes"});
+let myGoal="",myCheer=null,since=0,seenCheer=0,toastT,ac,gain,src;
+Object.assign(L.ar,{ready:"أنا جاهز",tk:"المهام"});Object.assign(L.en,{ready:"I’m ready",tk:"Tasks"});
+Object.assign(L.ar,{intro:"اعمل روم، ابعت الكود لصاحبك، وابدأوا سوا.",f1:"مؤقت واحد ليكم الاتنين",f2:"هدف ومهام",f3:"أصوات هادئة وتشجيع"});Object.assign(L.en,{intro:"Create a room, send the code to your partner, and start together.",f1:"One timer for both of you",f2:"Goals and tasks",f3:"Calm sounds and cheers"});
+Object.assign(L.ar,{chat:"الشات",msgP:"اكتب رسالة… 😊",send:"إرسال",pic:"📷 صورة",rec:"🎙️ تسجيل",stop:"⏹️ إيقاف وإرسال",noMic:"المايك مش متاح هنا. جرب من متصفح الكمبيوتر واسمح بالمايك.",big:"الملف كبير، جرب أصغر أو أقصر",newM:"رسالة جديدة",openH:"رومات مفتوحة، ادخل بضغطة:"});
+Object.assign(L.en,{chat:"Chat",msgP:"Write a message… 😊",send:"Send",pic:"📷 Photo",rec:"🎙️ Record",stop:"⏹️ Stop and send",noMic:"The microphone isn’t available here. Try a desktop browser and allow it.",big:"That file is too large",newM:"New message",openH:"Open rooms, join with one tap:"});
+let myReady=false,openRooms=[],rec;
+const shown=new Map;
+function rooms(){myRooms();const box=$("open");box.replaceChildren();if(!openRooms.length)return;
+ box.append(el("p",{textContent:t("openH")}));
+ for(const r of openRooms){box.append(el("button",{textContent:r.name+" ("+r.id+")",onclick:()=>enter(r.id)}))}}
+function chat(docs){
+ const list=docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.at-b.at).slice(-30),ids=new Set(list.map(m=>m.id));
+ for(const[id,n]of shown)if(!ids.has(id)){n.remove();shown.delete(id)}
+ for(const m of list){if(shown.has(m.id))continue;
+  const n=el("div",{className:"m"+(m.by==me?" me":"")});n.append(el("small",{textContent:m.name}));
+  if(m.kind=="img"&&m.v.startsWith("data:image/"))n.append(el("img",{src:m.v,alt:""}));
+  else if(m.kind=="aud"&&m.v.startsWith("data:"))n.append(el("audio",{src:m.v,controls:true}));
+  else n.append(el("div",{textContent:m.v}));
+  if(m.by==me)n.append(el("button",{textContent:"×",ariaLabel:t("del"),onclick:()=>run(db.doc(`rooms/${code}/chat/${m.id}`).delete())}));
+  else if(joined&&m.at>since){chime();toast(t("newM")+": "+m.name)}
+  shown.set(m.id,n);$("log").append(n);$("log").scrollTop=1e9}
+}
+function send(kind,v){if(v.length>230000)return say("big");run(db.doc(`rooms/${code}/chat/${Date.now().toString(36)+rid()}`).set({by:me,name:$("name").value.trim(),kind,v,at:Date.now()}))}
+function chime(){if(!ac||$("mute").getAttribute("aria-pressed")=="true")return;[523,659].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),at=ac.currentTime+i*.25;o.frequency.value=f;g.gain.setValueAtTime(.12,at);g.gain.exponentialRampToValueAtTime(.001,at+1);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+1)})}
+function toast(x){$("toast").textContent=x;$("toast").hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$("toast").hidden=true,6000)}
+const $=i=>document.getElementById(i);
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+const rid=()=>Math.random().toString(36).slice(2,8);
+let lang=store("lang")||"ar",db,code,room,people=[],tasks=[],subs=[],joined=false,busy=false,solo=false,note="load",timeout;
+const me=store("pid")||rid()+rid();store("pid",me);
+const t=k=>L[lang][k];
+const say=k=>{note=k;$("msg").textContent=k?t(k):""};
+const run=p=>Promise.resolve(p).catch(()=>say("err"));
+const rdoc=()=>db.doc("rooms/"+code);
+const upd=o=>run(rdoc().update(o));
+const mine=x=>run(db.doc(`rooms/${code}/people/${me}`).set({name:$("name").value.trim(),seen:Date.now(),goal:myGoal,ready:myReady,cheer:myCheer,gone:false,...x}));
+function memory(){const d=new Map,w=new Set,emit=()=>w.forEach(f=>f());
+const snap=p=>({id:p.split("/").pop(),exists:d.has(p),data:()=>d.get(p)});
+const sub=get=>cb=>{const f=()=>cb(get());w.add(f);setTimeout(f);return()=>w.delete(f)};
+return{doc:p=>({set:async v=>{d.set(p,v);emit()},update:async v=>{d.set(p,{...d.get(p),...v});emit()},delete:async()=>{d.delete(p);emit()},onSnapshot:sub(()=>snap(p))}),
+collection:c=>({orderBy(){return this},limit(){return this},onSnapshot:sub(()=>({docs:[...d.keys()].filter(k=>k.startsWith(c+"/")&&k.split("/").length==c.split("/").length+1).map(snap)}))})}}
+function show(v){for(const i of["home","room","gone"])$(i).hidden=i!=v}
+function stop(){subs.forEach(f=>f());subs=[];clearTimeout(timeout);room=null;joined=false;people=[];tasks=[];shown.clear();$("log").replaceChildren();if(rec?.state=="recording"){rec.onstop=null;rec.stop();rec.stream.getTracks().forEach(x=>x.stop())}}
+const saved=()=>{try{return JSON.parse(store("myRooms"))||[]}catch(e){return[]}},keep=(id,name)=>store("myRooms",JSON.stringify([...(name?[{id,name}]:[]),...saved().filter(r=>r.id!=id)].slice(0,20)));
+function gone(k){if(k!="bad"||code)keep(code);stop();show("gone");$("goneT").dataset.t=k;say("");text()}
+function home(){myReady=false;document.title="Study With Me";stop();code=null;location.hash="";$("createRow").hidden=false;show("home");say("");rooms()}
+function enter(c){
+ if(!$("name").value.trim()){say("need");$("createRow").hidden=true;$("code").value=c;show("home");return}
+ stop();code=c;store("name",$("name").value.trim());say("load");
+ timeout=setTimeout(()=>say("err"),10000);
+ const fail=()=>say("err");
+ subs.push(rdoc().onSnapshot(s=>{
+  if(!s.exists){if(!s.metadata?.fromCache)gone("bad");return}
+  const old=room;room=s.data();clearTimeout(timeout);
+  if(joined&&old&&old.phase!=room.phase&&room.running){toast(t(room.phase=="brk"?"toB":"toS"));chime()}
+  if(room.ended)return gone("over");
+  if(joined)paint();else if(!subs[1])watch();
+ },fail));
+ function watch(){
+  subs.push(db.collection(`rooms/${code}/chat`).orderBy("at","desc").limit(30).onSnapshot(s=>chat(s.docs),fail));
+  subs.push(db.collection(`rooms/${code}/people`).onSnapshot(s=>{
+   people=s.docs.map(d=>({id:d.id,...d.data()}));
+   if(!joined){
+    if(s.metadata?.fromCache)return;
+    if(!people.some(p=>p.id==me)&&people.filter(online).length>=2){stop();show("home");say("full");return}
+    joined=true;since=Date.now();const p0=people.find(p=>p.id==me);myGoal=p0?.goal||"";myCheer=p0?.cheer||null;say(solo?"local":"");show("room");keep(code,room.name);$("log").scrollTop=1e9;location.hash="r-"+code;mine();
+   }
+   for(const p of people)if(p.id!=me&&p.cheer?.at>Math.max(since,seenCheer)){seenCheer=p.cheer.at;toast(p.name+": "+t(p.cheer.k))}
+   paint()},fail));
+  subs.push(db.collection(`rooms/${code}/tasks`).onSnapshot(s=>{tasks=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.at-b.at);if(joined)paint()},fail));
+ }
+}
+const online=p=>!p.gone&&Date.now()-p.seen<45000;
+const dur=ph=>(ph=="study"?room.s:room.b)*60000;
+const left=()=>room.running?Math.max(0,room.endAt-Date.now()):room.left;
+const other=ph=>ph=="study"?"brk":"study";
+function li(ul,label,extra){const l=document.createElement("li"),s=document.createElement("span");s.textContent=label;l.append(s,...extra);ul.append(l);return l}
+function el(tag,o){return Object.assign(document.createElement(tag),o)}
+function paint(){
+ if(!room)return;
+ $("title").textContent=room.name;
+ $("phase").textContent=t(room.phase);
+ $("timer").classList.toggle("brk",room.phase=="brk");
+ $("play").textContent=t(room.running?"pause":"start");
+ for(const k of["s","b"])if(document.activeElement!=$(k))$(k).value=room[k];
+ if(document.activeElement!=$("goal"))$("goal").value=myGoal;
+ $("rule").value=room.rule||"break";$("codeBig").textContent=code;
+ $("stats").textContent=`${t("done")}: ${room.count||0}، ${t("min")}: ${room.mins||0}، ${t("tk")}: ${tasks.filter(k=>k.done).length}/${tasks.length}`;
+ if(myReady&&room.running){myReady=false;mine()}
+ $("ready").setAttribute("aria-pressed",myReady);$("ready").classList.toggle("p",myReady);
+ const here=people.filter(online);
+ if(!room.running&&here.length==2&&here.every(p=>p.ready))upd({running:true,endAt:Date.now()+(room.left||dur(room.phase))});
+ $("people").replaceChildren();
+ const list=[...people].filter(p=>p.id==me||online(p));
+ const away=people.filter(p=>p.id!=me&&!online(p)).sort((a,b)=>b.seen-a.seen)[0];
+ if(list.length<2&&away)list.push(away);
+ for(const p of list){const k=p.id!=me&&p.gone?"sL":p.id!=me&&!online(p)?"sO":room.running&&room.phase=="study"?"sS":"sB";
+  li($("people"),p.name+(p.id==me?" "+t("me"):"")+(p.goal?": "+p.goal:""),[el("small",{textContent:t(k)+(p.ready&&!room.running?" ✓ "+t("ready"):"")})]).className=k=="sS"?"on":k=="sB"?"rest":""}
+ if(list.length<2)li($("people"),t("wait"),[]);
+ $("tasks").replaceChildren();
+ for(const k of tasks){
+  const ref=db.doc(`rooms/${code}/tasks/${k.id}`);
+  const c=el("input",{type:"checkbox",checked:k.done,ariaLabel:k.text,onchange:()=>run(ref.update({done:c.checked}))});
+  const x=el("button",{textContent:"×",ariaLabel:t("del"),onclick:()=>run(ref.delete())});
+  const row=li($("tasks"),k.text,[x]);row.prepend(c);row.classList.toggle("done",k.done);
+ }
+ tick();
+}
+function tick(){
+ if(!joined||!room)return;
+ const ms=left(),sec=Math.ceil(ms/1000);
+ $("time").textContent=String(sec/60|0).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+ $("bar").value=1-ms/dur(room.phase);
+ document.title=room.running?$("time").textContent+" Study With Me":"Study With Me";
+ if(room.running&&ms==0&&!busy){
+  let ph=room.phase,end=room.endAt;
+  do{ph=other(ph);end+=dur(ph)}while(end<=Date.now());
+  busy=true;const st=room.phase=="study";upd({phase:ph,endAt:end,count:(room.count||0)+(st?1:0),mins:(room.mins||0)+(st?room.s:0)}).finally(()=>busy=false);
+ }
+}
+function text(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";
+ $("lang").textContent=lang=="ar"?"English":"عربي";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll("[data-p]").forEach(e=>{e.placeholder=t(e.dataset.p);e.ariaLabel=t(e.dataset.p)});
+ say(note);rooms();paint();
+ $("rec").textContent=t(rec?.state=="recording"?"stop":"rec");
+}
+async function copy(v){try{await navigator.clipboard.writeText(v);say("copied")}catch(e){$("share").hidden=false;$("share").value=v;$("share").select();say("manual")}}
+const parse=v=>(v.match(/(?:r-)?([a-z0-9]{6})\s*$/i)||[])[1]?.toLowerCase();
+$("lang").onclick=()=>{lang=lang=="ar"?"en":"ar";store("lang",lang);text()};
+$("create").onclick=async()=>{
+ const n=$("rname").value.trim();
+ if(!$("name").value.trim())return say("need");
+ if(!n)return say("needR");
+ const c=rid().padEnd(6,"0");say("load");$("create").disabled=true;
+ try{await db.doc("rooms/"+c).set({name:n,s:25,b:5,phase:"study",running:false,left:1500000,endAt:0,goal:"",ended:false,at:Date.now()});enter(c)}catch(e){say("err")}
+ $("create").disabled=false};
+$("join").onclick=()=>{const c=parse($("code").value);c?enter(c):gone("bad")};
+$("play").onclick=()=>upd(room.running?{running:false,left:left()}:{running:true,endAt:Date.now()+(room.left||dur(room.phase))});
+$("skip").onclick=()=>{const p=other(room.phase);upd({phase:p,running:false,left:dur(p)})};
+$("reset").onclick=()=>upd({running:false,left:dur(room.phase)});
+for(const k of["s","b"])$(k).onchange=e=>{const v=Math.min(+e.target.max,Math.max(1,Math.round(+e.target.value)||1)),o={[k]:v};if((k=="s")==(room.phase=="study"))Object.assign(o,{running:false,left:v*60000});upd(o)};
+$("goal").onchange=e=>{myGoal=e.target.value.trim();mine()};
+document.querySelectorAll("[data-cheer]").forEach(b=>b.onclick=()=>{myCheer={k:b.dataset.cheer,at:Date.now()};mine();toast(t(b.dataset.cheer))});
+$("ready").onclick=()=>{if(room.running)return;myReady=!myReady;mine();paint()};
+document.querySelectorAll("[data-set]").forEach(x=>x.onclick=()=>{const[s,b]=x.dataset.set.split(",").map(Number);upd({s,b,phase:"study",running:false,left:s*60000})});
+addEventListener("pointerdown",()=>{ac=ac||new AudioContext()},{once:true});
+$("send").onclick=()=>{const v=$("text").value.trim();if(v){send("text",v);$("text").value=""}};
+$("text").onkeydown=e=>{if(e.key=="Enter")$("send").click()};
+$("pic").onclick=()=>$("file").click();
+$("file").onchange=async()=>{const f=$("file").files[0];$("file").value="";if(!f)return;
+ try{const im=await createImageBitmap(f),k=Math.min(1,900/Math.max(im.width,im.height)),c=el("canvas",{width:im.width*k,height:im.height*k});c.getContext("2d").drawImage(im,0,0,c.width,c.height);send("img",c.toDataURL("image/jpeg",.7))}catch(e){say("err")}};
+$("rec").onclick=async()=>{
+ if(rec?.state=="recording")return rec.stop();
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[],room0=code;
+  rec=new MediaRecorder(st,{audioBitsPerSecond:16000});
+  rec.ondataavailable=e=>parts.push(e.data);
+  rec.onstop=()=>{st.getTracks().forEach(x=>x.stop());$("rec").textContent=t("rec");const r=new FileReader;r.onload=()=>{if(code==room0)send("aud",r.result)};r.readAsDataURL(new Blob(parts,{type:rec.mimeType}))};
+  const mineRec=rec;rec.start();$("rec").textContent=t("stop");setTimeout(()=>{if(mineRec.state=="recording")mineRec.stop()},30000);
+ }catch(e){say("noMic")}};
+$("rule").onchange=e=>upd({rule:e.target.value});
+$("focus").onclick=()=>$("focus").setAttribute("aria-pressed",$("room").classList.toggle("focus"));
+$("shareB").onclick=async()=>{const url=BASE+"#r-"+code;try{await navigator.share({title:"Study With Me",text:code,url})}catch(e){if(e.name!="AbortError")copy(url)}};
+const root=document.documentElement,isDark=()=>root.dataset.theme?root.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+function look(){
+ const set=(k,v)=>v?root.style.setProperty(k,v):root.style.removeProperty(k),acc=store("hex"),bg=store("bg"),ink=store("ink");
+ const light=h=>{const n=parseInt(h.slice(1),16);return(n>>16)*.299+(n>>8&255)*.587+(n&255)*.114>140};
+ const fg=ink||(bg?light(bg)?"#14262a":"#f2f7f6":"");
+ set("--acc",acc);set("--on",acc&&(light(acc)?"#10201f":"#fff"));set("--bg",bg);set("--card",bg&&`color-mix(in srgb,${bg} 92%,${fg})`);
+ set("--ink",fg);set("--soft",fg&&`color-mix(in srgb,${fg} 75%,transparent)`);set("--line",fg&&`color-mix(in srgb,${fg} 22%,transparent)`);
+ if(acc)$("color").value=acc;if(bg)$("bgc").value=bg;if(ink)$("ink").value=ink}
+const pops=["setP","noteP","roomP"],pop=(b,p)=>$(b).onclick=()=>{const open=$(p).hidden;for(const x of pops)$(x).hidden=true;$(p).hidden=!open;$(b).setAttribute("aria-expanded",open);if(open&&p=="roomP")myRooms()};
+pop("gear","setP");pop("noteB","noteP");pop("plus","roomP");
+function myRooms(){for(const id of["mine","myHome"]){const box=$(id);box.replaceChildren();for(const r of saved())box.append(el("button",{textContent:r.name+" ("+r.id+")",className:r.id==code?"p":"",onclick:()=>{$("roomP").hidden=true;if(r.id==code)return;if(joined)$("leave").click();enter(r.id)}}))}}
+$("newB").onclick=()=>{const v=$("newR").value.trim();if(!v)return $("newR").focus();$("roomP").hidden=true;if(joined)$("leave").click();$("rname").value=v;$("newR").value="";$("create").click()};
+addEventListener("keydown",e=>{if(e.key=="Escape")for(const x of pops)$(x).hidden=true});
+Object.assign(L.ar,{myR:"روماتي"});Object.assign(L.en,{myR:"My rooms"});
+$("note").value=store("note")||"";$("note").oninput=e=>store("note",e.target.value);
+Object.assign(L.ar,{cText:"لون الخط",cBg:"لون الخلفية",cBtn:"لون الأزرار",resetC:"رجع الألوان الأصلية",notes:"ملاحظاتي",notesP:"اكتب أي فكرة تيجي في بالك…"});Object.assign(L.en,{cText:"Text color",cBg:"Background color",cBtn:"Button color",resetC:"Reset colors",notes:"My notes",notesP:"Write down any thought…"});text();
+$("logo").onclick=()=>joined?$("leave").click():home();
+$("logo").onkeydown=e=>{if(e.key=="Enter")$("logo").click()};
+const clearC=()=>{for(const k of["bg","ink"])store(k,"");look()};
+$("dark").onclick=()=>{root.dataset.theme=isDark()?"light":"dark";clearC()};
+$("resetC").onclick=()=>{store("hex","");clearC();$("color").value="#2f7269";$("bgc").value="#e7edeb";$("ink").value="#1d3638"};
+$("ink").oninput=e=>{store("ink",e.target.value);look()};
+$("bgc").oninput=e=>{store("bg",e.target.value);look()};
+$("color").oninput=e=>{store("hex",e.target.value);look()};look();
+Object.assign(L.ar,{pink:"وردي",orange:"برتقالي"});Object.assign(L.en,{pink:"Pink",orange:"Orange"});
+function font(f){$("font").value=f;root.style.setProperty("--font",'"'+f+'"')}
+font(store("font")||"Readex Pro");$("font").onchange=e=>{store("font",e.target.value);font(e.target.value)};text();
+addEventListener("pointerdown",e=>{if(!e.target.closest("button,input,select")||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ for(let i=0;i<10;i++){const d=el("span",{className:"spark"}),a=i*.628;d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:${["#ff5fa2","#ffb703","#2ec4b6","#7b61ff","#ffd27a"][i%5]}`;document.body.append(d);
+  d.animate([{transform:"none",opacity:1},{transform:`translate(${Math.cos(a)*48}px,${Math.sin(a)*48}px) scale(.2)`,opacity:0}],{duration:550,easing:"ease-out"}).onfinish=()=>d.remove()}});
+function sound(kind){
+ src?.stop();src=null;if(!kind)return;
+ ac=ac||new AudioContext();ac.resume();
+ const buf=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=buf.getChannelData(0);let last=0;
+ for(let i=0;i<d.length;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=kind=="rain"?w*.5:last*3}
+ src=ac.createBufferSource();src.buffer=buf;src.loop=true;
+ const f=ac.createBiquadFilter();f.frequency.value={rain:2500,lib:250,calm:900}[kind];
+ gain=ac.createGain();gain.gain.value=$("mute").getAttribute("aria-pressed")=="true"?0:{rain:.15,lib:.12,calm:.2}[kind];
+ src.connect(f).connect(gain).connect(ac.destination);src.start();
+}
+$("snd").onchange=e=>sound(e.target.value);
+$("mute").onclick=()=>{const m=$("mute").getAttribute("aria-pressed")!="true";$("mute").setAttribute("aria-pressed",m);$("mute").classList.toggle("p",m);sound($("snd").value)};
+$("add").onclick=()=>{const v=$("task").value.trim();if(!v)return;run(db.doc(`rooms/${code}/tasks/${rid()}`).set({text:v,done:false,at:Date.now()}));$("task").value=""};
+$("task").onkeydown=e=>{if(e.key=="Enter")$("add").click()};
+$("copyL").onclick=()=>copy(BASE+"#r-"+code);
+$("copyC").onclick=()=>copy(code);
+let armed;$("end").onclick=()=>{if(armed){armed=false;upd({ended:true})}else{armed=true;$("end").textContent=t("sure");setTimeout(()=>{armed=false;$("end").textContent=t("end")},3000)}};
+$("leave").onclick=()=>{mine({gone:true});$("snd").value="";sound("");$("room").classList.remove("focus");home()};
+$("back").onclick=home;
+$("name").value=store("name")||"";
+for(const i of["create","join"])$(i).disabled=true;
+text();
+setInterval(tick,500);
+setInterval(()=>{if(joined){mine();paint()}},15000);
+(async()=>{
+ try{if(window.firebase&&FIREBASE_CONFIG.apiKey){firebase.initializeApp(FIREBASE_CONFIG);await firebase.auth().signInAnonymously();db=firebase.firestore()}}catch(e){db=null}
+ if(!db){db=memory();solo=true;say("local")}else say("");
+ for(const i of["create","join"])$(i).disabled=false;
+ const c=parse(location.hash);
+ if(location.hash.startsWith("#r-")&&c)enter(c);
+})();
+addEventListener("hashchange",()=>{const c=parse(location.hash);if(location.hash.startsWith("#r-")&&c&&c!=code&&db)enter(c)});
+</script>
+</body>
+</html>

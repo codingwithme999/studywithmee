@@ -1,0 +1,10 @@
+تشغيل الموقع (مرة واحدة، والأسهل من كمبيوتر)
+
+1) ادخلي console.firebase.google.com واعملي مشروع جديد.
+2) Authentication > Sign-in method > فعّلي Anonymous.
+3) Firestore Database > Create database، وبعدين في تبويب Rules الصقي محتوى ملف firestore.rules واعملي Publish.
+4) Project settings > Your apps > أيقونة الويب </> ، وانسخي apiKey و authDomain و projectId و appId جوه ملف config.js.
+5) ادخلي app.netlify.com/drop واسحبي فولدر الموقع كله (بعد تعديل config.js). هيطلع لك لينك.
+6) افتحي اللينك على الموبايل، ومن قائمة المتصفح اختاري "إضافة إلى الشاشة الرئيسية".
+
+ابعتي لصاحبك لينك الدعوة من جوه الروم، ومش محتاج يعمل حساب.
